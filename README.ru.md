@@ -10,6 +10,13 @@ Lean-формализация к статье «Задача о $D_5$» (PDF:
 <https://github.com/ispacex/dimension-subrings>, где этот пакет подключён подмодулем `groups/` (разрабатывался он там же; история
 сохранена здесь).
 
+**Задача 20.84 решена: $D_5(G) \subseteq \gamma_4(G)$ для всякой группы $G$.** Доказательство нашёл
+Макс Марченко, оно полностью формализовано в Lean 4:
+**[madoka-wizard/fifth-dimension-subgroup](https://github.com/madoka-wizard/fifth-dimension-subgroup)**
+(декабрь 2026 года). Другое доказательство принадлежит А. Турсунбаеву,
+[arXiv:2612.21283](https://arxiv.org/abs/2612.21283). В этом пакете решения нет: здесь постановка
+вопроса, сведения и частичные результаты, написанные, пока вопрос был открыт.
+
 ## Подключение как зависимости
 
 ```toml
@@ -198,7 +205,7 @@ $D_5 = 1$ — проверяется в Lean по сертификатам, не
 
 | `Prop` | Содержание | Литература |
 |---|---|---|
-| `DimensionQuestion5` | $\forall G,\ D_5(G)\subseteq\gamma_4(G)$ — **открытый вопрос** | Коуровская тетрадь 20.84 [KM26]; [IMP26, §1.3] |
+| `DimensionQuestion5` | $\forall G,\ D_5(G)\subseteq\gamma_4(G)$ — **решена, ответ «да»**: [М. Марченко](https://github.com/madoka-wizard/fifth-dimension-subgroup); здесь только постановка | Коуровская тетрадь 20.84 [KM26]; [IMP26, §1.3] |
 | `DThreeEqGammaThree` | $D_3=\gamma_3$ — **доказано** (`dThreeEqGammaThree`) | Higman, Rees (не опубл.), Passi [Pas68]†; [Pas79], [MP09] |
 | `PassiDFourSquare` | $g\in D_4 \Rightarrow g^2\in\gamma_4$ — **доказано** (`passiDFourSquare`) | Passi [Pas68]† |
 | `RipsExample` | $\exists G,\ D_4(G)\ne\gamma_4(G)$ | Rips [Rip72] |
@@ -217,7 +224,7 @@ $D_5 = 1$ — проверяется в Lean по сертификатам, не
 
 Файл ставит рядом лиевскую постановку (цитата из [IMP26]; до `e58aa2b` она импортировалась из
 `LieRings.Publication.Results`, и `lieDimensionQuestion5` доказывалась из `corollaryD`) и
-групповую `DimensionQuestion5` (открыто)
+групповую `DimensionQuestion5` (решена, см. начало)
 и в комментарии разбирает, какие шаги §§5–6 статьи переносятся. Кратко:
 
 * **переносятся**: переход к фактору (Corollary 6.14; для групп доказано здесь —

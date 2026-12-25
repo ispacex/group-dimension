@@ -10,6 +10,13 @@ site <https://ispacex.github.io/d5>). The computations, notes and the formalizat
 <https://github.com/ispacex/dimension-subrings>, where this package is the submodule `groups/` (it was developed there; the history
 is kept here).
 
+**Problem 20.84 is solved: $D_5(G) \subseteq \gamma_4(G)$ for every group $G$.** The proof was found by
+Max Marchenko and is fully formalized in Lean 4:
+**[madoka-wizard/fifth-dimension-subgroup](https://github.com/madoka-wizard/fifth-dimension-subgroup)**
+(December 2026). Another proof is due to A. Tursunbaev,
+[arXiv:2612.21283](https://arxiv.org/abs/2612.21283). This package does not contain the solution: it
+states the question and proves reductions and partial results, written while the question was open.
+
 ## Use as a dependency
 
 ```toml
@@ -195,7 +202,7 @@ original.
 
 | `Prop` | Content | Literature |
 |---|---|---|
-| `DimensionQuestion5` | $\forall G,\ D_5(G)\subseteq\gamma_4(G)$ — **open question** | Kourovka notebook 20.84 [KM26]; [IMP26, §1.3] |
+| `DimensionQuestion5` | $\forall G,\ D_5(G)\subseteq\gamma_4(G)$ — **solved, yes**: [M. Marchenko](https://github.com/madoka-wizard/fifth-dimension-subgroup); only stated here | Kourovka notebook 20.84 [KM26]; [IMP26, §1.3] |
 | `DThreeEqGammaThree` | $D_3=\gamma_3$ — **proved** (`dThreeEqGammaThree`) | Higman, Rees (unpubl.), Passi [Pas68]†; [Pas79], [MP09] |
 | `PassiDFourSquare` | $g\in D_4 \Rightarrow g^2\in\gamma_4$ — **proved** (`passiDFourSquare`) | Passi [Pas68]† |
 | `RipsExample` | $\exists G,\ D_4(G)\ne\gamma_4(G)$ | Rips [Rip72] |
@@ -214,7 +221,7 @@ original.
 
 The file puts the Lie statement (quoted from [IMP26]; up to `e58aa2b` it was imported from
 `LieRings.Publication.Results` and `lieDimensionQuestion5` was proved from `corollaryD`) and the
-group statement `DimensionQuestion5` (open) side by side and discusses
+group statement `DimensionQuestion5` (solved, see the top) side by side and discusses
 in a comment which steps of §§5–6 of the paper carry over. In short:
 
 * **carry over**: passing to a quotient (Corollary 6.14; for groups proved here —
